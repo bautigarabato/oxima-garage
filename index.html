@@ -65,39 +65,27 @@ header.top .wrap{display:flex;align-items:center;justify-content:space-between;g
 .logo{display:inline-flex;align-items:center;text-decoration:none;color:var(--tiza)}
 .logo svg{height:44px;width:auto;display:block}
 footer.site .logo svg{height:44px}
-nav.main{display:flex;gap:24px;font-size:15px}
+nav.main{display:flex;gap:20px;font-size:14.5px;white-space:nowrap}
 nav.main a{text-decoration:none;color:var(--humo)}
 nav.main a:hover{color:var(--tiza)}
-@media (max-width:760px){nav.main{display:none}}
+@media (max-width:1000px){nav.main{display:none}}
 
 /* ---------- Hero ---------- */
-.hero{padding:72px 0 56px;border-bottom:1px solid var(--linea);overflow:hidden}
-.hero .wrap{display:grid;grid-template-columns:1fr 1fr;gap:40px;align-items:center}
-.hero h1{font-size:clamp(34px,4.8vw,58px);max-width:14ch}
-.hero p.lead{font-size:17px;color:var(--humo);max-width:46ch;margin:18px 0 28px;line-height:1.6}
+.hero{position:relative;min-height:calc(100vh - 64px);min-height:calc(100svh - 64px);display:flex;align-items:center;padding:72px 0;overflow:hidden;border-bottom:1px solid var(--linea);background:var(--asfalto)}
+.hero-bg{position:absolute;inset:0;background:url("autos/hero-volvo.jpg") center 60%/cover no-repeat}
+.hero-bg::after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,rgba(7,13,26,.92) 0%,rgba(7,13,26,.72) 34%,rgba(7,13,26,.25) 65%,rgba(7,13,26,.1) 100%),linear-gradient(0deg,rgba(7,13,26,.95) 0%,rgba(7,13,26,0) 32%)}
+.hero .wrap{position:relative;z-index:1;width:100%}
+.hero-txt{max-width:620px}
+.hero h1{font-size:clamp(40px,6.4vw,84px);line-height:1.02;letter-spacing:-.03em;max-width:12ch}
+.hero p.lead{font-size:18px;color:#d3dae8;max-width:46ch;margin:22px 0 30px;line-height:1.6}
 .btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;border-radius:4px;padding:13px 22px;font-weight:600;font-size:15px;text-decoration:none;border:1px solid transparent;transition:background .2s,border-color .2s}
 .btn-red{background:var(--senal);color:#fff}
 .btn-red:hover{background:color-mix(in srgb,var(--senal) 85%,#fff)}
 .btn-ghost{border-color:#3a4763;background:transparent}
 .btn-ghost:hover{border-color:var(--humo)}
 .cta-row{display:flex;gap:12px;flex-wrap:wrap}
-.hero-ph{margin:0}
-.hero-ph img{width:100%;aspect-ratio:4/3;object-fit:cover;display:block;border-radius:4px}
-.hero-ph figcaption{font-size:13px;color:var(--humo);margin-top:10px}
-@media (max-width:820px){.hero .wrap{grid-template-columns:1fr;gap:24px}.hero{padding-top:40px}}
-.drive{position:relative;height:260px}
-.drive .road{position:absolute;left:-40px;right:-200px;bottom:30px;height:2px;background:repeating-linear-gradient(90deg,#3a4763 0 34px,transparent 34px 60px);background-position:var(--roadx,0) 0}
-.drive .shadow{position:absolute;left:-40px;right:-200px;bottom:0;height:30px;background:linear-gradient(#0d172900,#0d1729aa)}
-.drive .car{position:absolute;z-index:1;left:0;bottom:26px;width:min(100%,500px);transform:translateX(var(--carx,0px));will-change:transform}
-.drive .car .cbody{width:100%;height:auto;display:block;position:relative}
-.drive .car .wheel{position:absolute;aspect-ratio:1;height:auto}
-.drive .car .w1{left:14.27%;top:55.74%;width:14.41%}
-.drive .car .w2{left:73.49%;top:56.15%;width:14.41%}
-.drive .car .cshadow{position:absolute;left:4%;right:3%;bottom:-3%;height:12%;background:radial-gradient(ellipse at center,#000d 0%,#0009 45%,#0000 72%);filter:blur(4px)}
-.drive .wheel{transform-box:fill-box;transform-origin:center;transform:rotate(var(--rot,0deg))}
-.drive .speed line{stroke:#5b6b8c;stroke-width:2;stroke-linecap:round;opacity:var(--spd,0);transition:opacity .25s}
-@media (max-width:820px){.drive{height:190px}}
-
+@media (max-width:820px){.hero{min-height:auto;padding:220px 0 48px;align-items:flex-end}.hero-bg{background-position:72% center}.hero-bg::after{background:linear-gradient(0deg,rgba(7,13,26,.97) 0%,rgba(7,13,26,.8) 45%,rgba(7,13,26,.2) 100%)}}
+.hero-ghost{border-color:#ffffff55;color:#fff;background:#ffffff0d;backdrop-filter:blur(4px)}
 /* ---------- Servicios ---------- */
 section{padding:80px 0 0}
 .lnk{font-size:15px;font-weight:600;color:var(--tiza);text-decoration:underline;text-underline-offset:4px;text-decoration-color:#3a4763}
@@ -194,6 +182,12 @@ section{padding:80px 0 0}
 @media (max-width:600px){.bar ul{columns:1}}
 .bars .total{display:flex;justify-content:space-between;padding-top:12px;font-weight:700;font-size:15px}
 @media (max-width:820px){.insp{grid-template-columns:1fr;gap:24px;padding:24px 20px}}
+
+.blist{list-style:none;margin:0;padding:0;counter-reset:b;display:flex;flex-direction:column}
+.blist li{counter-increment:b;display:grid;grid-template-columns:34px 1fr;column-gap:12px;padding:12px 0;border-bottom:1px solid var(--linea)}
+.blist li::before{content:counter(b);grid-row:span 2;width:28px;height:28px;border-radius:50%;border:1px solid #3a4763;display:flex;align-items:center;justify-content:center;font-size:13px;font-weight:600;color:var(--humo)}
+.blist b{font-size:15px;font-weight:600}
+.blist span{color:var(--humo);font-size:14px}
 
 /* ---------- Pasos consignación ---------- */
 .steps{display:grid;grid-template-columns:repeat(4,1fr);gap:28px;counter-reset:s;list-style:none;padding:0;margin:0}
@@ -298,10 +292,10 @@ footer.site .legal{margin-top:36px;padding-top:18px;border-top:1px solid var(--l
   <div class="wrap">
     <a class="logo" href="#top" aria-label="Óxima Garage, ir al inicio" data-logo></a>
     <nav class="main" aria-label="Principal">
-      <a href="#servicios">Servicios</a>
-      <a href="#autos">Autos</a>
-      <a href="#inspeccion">Revisión pre-compra</a>
       <a href="#vender">Vender tu auto</a>
+      <a href="#autos">Autos en venta</a>
+      <a href="#busqueda">Búsqueda personalizada</a>
+      <a href="#inspeccion">Revisión pre-compra</a>
       <a href="#contacto">Contacto</a>
     </nav>
     <a class="btn btn-red hdr-wa" id="hdrWa" href="#" target="_blank" rel="noopener">Escribinos</a>
@@ -310,22 +304,14 @@ footer.site .legal{margin-top:36px;padding-top:18px;border-top:1px solid var(--l
 
 <!-- ========== HERO ========== -->
 <div class="hero">
+  <div class="hero-bg" aria-hidden="true"></div>
   <div class="wrap">
     <div class="hero-txt">
       <h1>Compra y venta de autos usados</h1>
       <p class="lead">Vendemos tu auto en consignación, te buscamos el que necesitás según tu presupuesto o revisamos el que ya elegiste antes de que lo compres. Trabajamos en CABA y GBA.</p>
       <div class="cta-row">
         <a class="btn btn-red" id="heroWa" href="#" target="_blank" rel="noopener">Escribinos por WhatsApp</a>
-        <a class="btn btn-ghost" href="#autos">Ver autos</a>
-      </div>
-    </div>
-    <div class="drive" id="drive" aria-hidden="true">
-      <div class="road"></div>
-      <div class="car" id="car">
-        <div class="cshadow"></div>
-        <img class="cbody" src="autos/corolla.webp" alt="Toyota Corolla" width="1041" height="366">
-        <img class="wheel w1" src="autos/rueda1.webp" alt="">
-        <img class="wheel w2" src="autos/rueda2.webp" alt="">
+        <a class="btn btn-ghost hero-ghost" href="#autos">Ver autos en venta</a>
       </div>
     </div>
   </div>
@@ -340,6 +326,25 @@ footer.site .legal{margin-top:36px;padding-top:18px;border-top:1px solid var(--l
       </div>
     </div>
     <div class="grid" id="grid"></div>
+  </div>
+</section>
+
+<!-- ========== VENDER ========== -->
+<section id="vender">
+  <div class="wrap">
+    <div class="sec-head">
+      <div>
+        <h2>¿Cómo funciona la consignación?</h2>
+        <p>El auto sigue siendo tuyo y lo podés seguir usando hasta que se vende.</p>
+      </div>
+      <a class="lnk" id="sellBtn" href="#" target="_blank" rel="noopener">Consultar por mi auto</a>
+    </div>
+    <div class="steps">
+      <div class="step"><h3>Nos escribís</h3><p>Coordinamos una visita por WhatsApp.</p></div>
+      <div class="step"><h3>Lo revisamos</h3><p>Realizamos una revisión integral del auto y una tasación según el mercado.</p></div>
+      <div class="step"><h3>Lo publicamos</h3><p>Fotos, publicación y atención de cada interesado.</p></div>
+      <div class="step"><h3>Cerramos</h3><p>Seña, cobro y transferencia con toda la documentación en regla.</p></div>
+    </div>
   </div>
 </section>
 
@@ -358,6 +363,31 @@ footer.site .legal{margin-top:36px;padding-top:18px;border-top:1px solid var(--l
       <button type="button" role="tab" data-t="vendido" aria-selected="false">Vendidos <b id="nSold"></b></button>
     </div>
     <div class="autos" id="autosGrid"></div>
+  </div>
+</section>
+
+<!-- ========== BÚSQUEDA ========== -->
+<section id="busqueda">
+  <div class="wrap">
+    <div class="sec-head">
+      <div>
+        <h2>Búsqueda personalizada</h2>
+        <p>Te buscamos el auto que necesitás, según tu uso y tu presupuesto.</p>
+      </div>
+    </div>
+    <div class="insp">
+      <div class="insp-txt">
+        <p>Nos contás para qué lo vas a usar y cuánto querés gastar. Nosotros buscamos, filtramos avisos, hablamos con los vendedores y revisamos cada opción.</p>
+        <p>Te presentamos solo los autos que valen la pena, te ayudamos a negociar el precio y te acompañamos hasta la transferencia.</p>
+        <a class="btn btn-red" id="busqBtn" href="#" target="_blank" rel="noopener">Pedir una búsqueda</a>
+      </div>
+      <ol class="blist">
+        <li><b>Nos contás qué necesitás</b><span>Uso, tamaño, presupuesto y cualquier preferencia.</span></li>
+        <li><b>Buscamos opciones</b><span>Filtramos avisos y hablamos con los vendedores.</span></li>
+        <li><b>Revisamos las que te interesan</b><span>Vamos a verlas y te contamos cómo están.</span></li>
+        <li><b>Cerrás la compra con nosotros al lado</b><span>Negociación, seña y papeles en regla.</span></li>
+      </ol>
+    </div>
   </div>
 </section>
 
@@ -381,25 +411,6 @@ footer.site .legal{margin-top:36px;padding-top:18px;border-top:1px solid var(--l
   </div>
 </section>
 
-<!-- ========== VENDER ========== -->
-<section id="vender">
-  <div class="wrap">
-    <div class="sec-head">
-      <div>
-        <h2>¿Cómo funciona la consignación?</h2>
-        <p>El auto sigue siendo tuyo y lo podés seguir usando hasta que se vende.</p>
-      </div>
-      <a class="lnk" id="sellBtn" href="#" target="_blank" rel="noopener">Consultar por mi auto</a>
-    </div>
-    <div class="steps">
-      <div class="step"><h3>Nos escribís</h3><p>Coordinamos una visita por WhatsApp.</p></div>
-      <div class="step"><h3>Lo revisamos</h3><p>Realizamos una revisión integral del auto y una tasación según el mercado.</p></div>
-      <div class="step"><h3>Lo publicamos</h3><p>Fotos, publicación y atención de cada interesado.</p></div>
-      <div class="step"><h3>Cerramos</h3><p>Seña, cobro y transferencia con toda la documentación en regla.</p></div>
-    </div>
-  </div>
-</section>
-
 <!-- ========== FOOTER ========== -->
 <footer class="site" id="contacto">
   <div class="wrap">
@@ -412,9 +423,10 @@ footer.site .legal{margin-top:36px;padding-top:18px;border-top:1px solid var(--l
         <h4>Secciones</h4>
         <ul>
           <li><a href="#servicios">Servicios</a></li>
-          <li><a href="#autos">Autos</a></li>
+          <li><a href="#vender">Vender tu auto</a></li>
+          <li><a href="#autos">Autos en venta</a></li>
+          <li><a href="#busqueda">Búsqueda personalizada</a></li>
           <li><a href="#inspeccion">Revisión pre-compra</a></li>
-          <li><a href="#vender">Consignación</a></li>
         </ul>
       </div>
       <div>
@@ -585,6 +597,7 @@ const max = Math.max(...INSPECCION.map(c=>c.i.length));
 $("#bars").innerHTML = INSPECCION.map(c=>`<details class="bar"><summary><span>${c.t}</span><b>${c.i.length}</b></summary><ul>${c.i.map(x=>`<li>${x}</li>`).join("")}</ul></details>`).join("")
   + `<div class="total"><span>Total</span><span>${total} puntos</span></div>`;
 $("#inspBtn").href = waLink("Hola Óxima Garage! Quiero una revisión pre-compra. El auto es un: \nEstá en: ");
+$("#busqBtn").href = waLink("Hola Óxima Garage! Quiero que me busquen un auto. Lo necesito para: \nMi presupuesto es: ");
 $("#sellBtn").href = waLink("Hola Óxima Garage! Quiero vender mi auto en consignación. Es un: ");
 $("#footWa").href = waLink("Hola Óxima Garage!");
 $("#hdrWa").href = waLink("Hola Óxima Garage! Quiero hacer una consulta.");
@@ -676,26 +689,9 @@ document.querySelector(".tabs").addEventListener("click", e => {
 });
 
 
-/* ================== Auto que se mueve con el scroll ================== */
-(function(){
-  const drive=document.getElementById("drive"); if(!drive) return;
-  const reduce=matchMedia("(prefers-reduced-motion: reduce)").matches;
-  let last=0, ticking=false, idle;
-  function update(){
-    ticking=false;
-    const y=window.scrollY, w=drive.clientWidth;
-    const travel=Math.min(y/700,1);                    // 0 → 1 en los primeros 700px
-    const x=travel*(w+120);                            // avanza hacia la derecha
-    const v=Math.min(Math.abs(y-last)/18,1); last=y;
-    drive.style.setProperty("--carx", (reduce?0:x)+"px");
-    drive.style.setProperty("--rot", (reduce?0:y*0.9)+"deg");
-    drive.style.setProperty("--roadx", (reduce?0:-y*0.6)+"px");
-    drive.style.setProperty("--spd", reduce?0:v);
-    clearTimeout(idle); idle=setTimeout(()=>drive.style.setProperty("--spd",0),140);
-  }
-  window.addEventListener("scroll",()=>{ if(!ticking){ticking=true;requestAnimationFrame(update);} },{passive:true});
-  update();
-})();
+
+
+
 
 renderGrid(); renderAutos();
 </script>
